@@ -9,6 +9,9 @@ Responsive social media dashboard with light/dark theme toggle and localStorage 
 - 📱 Responsive (mobile, tablet, desktop)
 - ⌨️ Keyboard accessible
 - 🖼️ 4 social platform cards + 8 overview stat cards
+ ## Links
+- **Solution:** [https://github.com/ammar-antar/Social-Media-Dashboard-With-theme-switcher]
+- **Live Site:** [https://ammar-antar.github.io/Social-Media-Dashboard-With-theme-switcher/]
 
 ## Tech Stack
 
@@ -29,7 +32,6 @@ document.documentElement.setAttribute("data-theme", savedTheme);
 ```
 ## Author
 
-- Frontend Mentor: [@yourusername](https://www.frontendmentor.io/profile/yourusername)
-- GitHub: [Repository](https://github.com/yourusername/social-media-dashboard)
+- Frontend Mentor: [@ammar-antar](https://www.frontendmentor.io/profile/ammar-antar)
 
 
