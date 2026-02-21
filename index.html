@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <title>Social Media Dashboard with Theme Switcher</title>
+</head>
+
+<body>
+  <!-- Header: Title, Total Followers Count, and Theme Toggle Button -->
+  <header class="header">
+    <div class="container">
+      <div class="header__content">
+        <h1 class="header__title">Social Media Dashboard</h1>
+        <p class="header__subtitle">Total Followers: 23,004</p>
+      </div>
+
+      <!-- Theme Toggle Section -->
+      <div class="theme-toggle">
+        <span class="theme-toggle__label" id="toggleLabel">Dark Mode</span>
+        <button class="theme-toggle__btn" id="themeToggle" aria-label="Toggle theme">
+          <span class="theme-toggle__circle"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dashboard Section -->
+  <main class="dashboard">
+
+    <div class="container">
+      <!-- Section 1: Main Social Media Cards (Facebook, Twitter, Instagram, YouTube) -->
+      <section class="cards-section cards-section--main">
+
+        <!-- Facebook Card -->
+        <article class="card card--facebook">
+          <div class="card__header">
+            <img src="./images/icon-facebook.svg" alt="Facebook">
+            <span class="card__username">@nathanf</span>
+          </div>
+          <div class="card__body">
+            <p class="card__count">1987</p>
+            <p class="card__label">FOLLOWERS</p>
+          </div>
+          <div class="card__footer">
+            <span class="card__change card__change--positive">
+              <img src="./images/icon-up.svg" alt="Up">
+              12 Today
+            </span>
+          </div>
+        </article>
+
+        <!-- Twitter Card -->
+        <article class="card card--twitter">
+          <div class="card__header">
+            <img src="./images/icon-twitter.svg" alt="Twitter">
+            <span class="card__username">@nathanf</span>
+          </div>
+          <div class="card__body">
+            <p class="card__count">1044</p>
+            <p class="card__label">FOLLOWERS</p>
+          </div>
+          <div class="card__footer">
+            <span class="card__change card__change--positive">
+              <img src="./images/icon-up.svg" alt="Up">
+              99 Today
+            </span>
+          </div>
+        </article>
+
+        <!-- Instagram Card -->
+        <article class="card card--instagram">
+          <div class="card__header">
+            <img src="./images/icon-instagram.svg" alt="Instagram">
+            <span class="card__username">@realnathanf</span>
+          </div>
+          <div class="card__body">
+            <p class="card__count">11k</p>
+            <p class="card__label">FOLLOWERS</p>
+          </div>
+          <div class="card__footer">
+            <span class="card__change card__change--positive">
+              <img src="./images/icon-up.svg" alt="Up">
+              1099 Today
+            </span>
+          </div>
+        </article>
+
+        <!-- YouTube Card -->
+        <article class="card card--youtube">
+          <div class="card__header">
+            <img src="./images/icon-youtube.svg" alt="YouTube">
+            <span class="card__username">Nathan F.</span>
+          </div>
+          <div class="card__body">
+            <p class="card__count">8239</p>
+            <p class="card__label">SUBSCRIBERS</p>
+          </div>
+          <div class="card__footer">
+            <span class="card__change card__change--negative">
+              <img src="./images/icon-down.svg" alt="Down">
+              144 Today
+            </span>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Section 2: Overview Cards (Statistics) -->
+      <section class="cards-section cards-section--overview">
+        <h2 class="overview__title">Overview - Today</h2>
+
+        <!-- Page Views Card -->
+        <article class="card card--stat">
+          <div class="card__stat-header">
+            <span class="card__stat-label">Page Views</span>
+            <img src="./images/icon-facebook.svg" alt="Facebook">
+          </div>
+          <div class="card__stat-body">
+            <p class="card__stat-count">87</p>
+            <span class="card__change card__change--positive">
+              <img src="./images/icon-up.svg" alt="Up">
+              3%
+            </span>
+          </div>
+        </article>
+
+        <!-- Likes (Facebook) Card -->
+        <article class="card card--stat">
+          <div class="card__stat-header">
+            <span class="card__stat-label">Likes</span>
+            <img src="./images/icon-facebook.svg" alt="Facebook">
+          </div>
+          <div class="card__stat-body">
+            <p class="card__stat-count">52</p>
+            <span class="card__change card__change--negative">
+              <img src="./images/icon-down.svg" alt="Down">
+              2%
+            </span>
+          </div>
+        </article>
+
+        <!-- Likes (Twitter) Card -->
+        <article class="card card--stat">
+          <div class="card__stat-header">
+            <span class="card__stat-label">Likes</span>
+            <img src="./images/icon-twitter.svg" alt="Twitter">
+          </div>
+          <div class="card__stat-body">
+            <p class="card__stat-count">5462</p>
+            <span class="card__change card__change--positive">
+              <img src="./images/icon-up.svg" alt="Up">
+              2257%
+            </span>
+          </div>
+        </article>
+
+        <!-- Profile Views Card -->
+        <article class="card card--stat">
+          <div class="card__stat-header">
+            <span class="card__stat-label">Profile Views</span>
+            <img src="./images/icon-instagram.svg" alt="Instagram">
+          </div>
+          <div class="card__stat-body">
+            <p class="card__stat-count">52k</p>
+            <span class="card__change card__change--positive">
+              <img src="./images/icon-up.svg" alt="Up">
+              1375%
+            </span>
+          </div>
+        </article>
+
+        <!-- Retweets Card -->
+        <article class="card card--stat">
+          <div class="card__stat-header">
+            <span class="card__stat-label">Retweets</span>
+            <img src="./images/icon-twitter.svg" alt="Twitter">
+          </div>
+          <div class="card__stat-body">
+            <p class="card__stat-count">117</p>
+            <span class="card__change card__change--positive">
+              <img src="./images/icon-up.svg" alt="Up">
+              303%
+            </span>
+          </div>
+        </article>
+
+        <!-- Likes (Instagram) Card -->
+        <article class="card card--stat">
+          <div class="card__stat-header">
+            <span class="card__stat-label">Likes</span>
+            <img src="./images/icon-instagram.svg" alt="Instagram">
+          </div>
+          <div class="card__stat-body">
+            <p class="card__stat-count">507</p>
+            <span class="card__change card__change--positive">
+              <img src="./images/icon-up.svg" alt="Up">
+              553%
+            </span>
+          </div>
+        </article>
+
+        <!-- Likes (Instagram 2) Card -->
+        <article class="card card--stat">
+          <div class="card__stat-header">
+            <span class="card__stat-label">Likes</span>
+            <img src="./images/icon-instagram.svg" alt="Instagram">
+          </div>
+          <div class="card__stat-body">
+            <p class="card__stat-count">107</p>
+            <span class="card__change card__change--negative">
+              <img src="./images/icon-down.svg" alt="Down">
+              19%
+            </span>
+          </div>
+        </article>
+
+        <!-- Total Views Card -->
+        <article class="card card--stat">
+          <div class="card__stat-header">
+            <span class="card__stat-label">Total Views</span>
+            <img src="./images/icon-youtube.svg" alt="YouTube">
+          </div>
+          <div class="card__stat-body">
+            <p class="card__stat-count">1407</p>
+            <span class="card__change card__change--negative">
+              <img src="./images/icon-down.svg" alt="Down">
+              12%
+            </span>
+          </div>
+        </article>
+
+      </section>
+
+    </div>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+
+</html>

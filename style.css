@@ -1,0 +1,461 @@
+/* ===================================
+   CSS CUSTOM PROPERTIES (Variables)
+   These make theming super easy!
+   =================================== */
+
+:root {
+    /* Light Theme Colors */
+    --color-bg-primary: hsl(0, 100%, 100%);
+    --color-bg-pattern: hsl(225, 100%, 98%);
+    --color-card-bg: hsl(227, 47%, 96%);
+    --color-text-primary: hsl(230, 17%, 14%);
+    --color-text-secondary: hsl(228, 12%, 44%);
+    --color-border: transparent;
+
+    /* Social Platform Colors */
+    --color-facebook: hsl(208, 92%, 53%);
+    --color-twitter: hsl(203, 89%, 53%);
+    --color-instagram-start: hsl(37, 97%, 70%);
+    --color-instagram-end: hsl(329, 70%, 58%);
+    --color-youtube: hsl(348, 97%, 39%);
+
+    /* Accent Colors */
+    --color-up: hsl(163, 72%, 41%);
+    --color-down: hsl(356, 69%, 56%);
+    --color-toggle: hsl(230, 22%, 74%);
+
+    /* Toggle gradient for light mode */
+    --toggle-gradient: linear-gradient(90deg, var(--color-facebook), var(--color-toggle));
+}
+
+/* Dark Theme - Triggered by [data-theme="dark"] attribute */
+[data-theme="dark"] {
+    --color-bg-primary: hsl(230, 17%, 14%);
+    --color-bg-pattern: hsl(232, 19%, 15%);
+    --color-card-bg: hsl(228, 28%, 20%);
+    --color-text-primary: hsl(0, 100%, 100%);
+    --color-text-secondary: hsl(230, 22%, 74%);
+    --color-toggle: hsl(210, 79%, 56%);
+    --toggle-gradient: linear-gradient(90deg, hsl(210, 79%, 56%), hsl(146, 68%, 55%));
+}
+
+/* ===================================
+   GLOBAL STYLES
+   =================================== */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    /* Smooth transitions when theme changes */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    line-height: 1.6;
+}
+
+
+.container {
+    width: min(calc(100% - 2rem), 1140px);
+    margin-inline: auto;
+}
+
+/* ===================================
+   HEADER & THEME TOGGLE
+   =================================== */
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--color-card-bg);
+}
+
+@media (max-width:767px) {
+    .header .container {
+        text-align: center;
+        flex-direction: column;
+    }
+}
+
+.header__content h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.header__subtitle {
+    color: var(--color-text-secondary);
+    font-weight: 700;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.theme-toggle__label {
+    font-weight: 700;
+    text-transform: capitalize;
+    color: var(--color-text-secondary);
+}
+
+.theme-toggle__btn {
+    /* The toggle switch background */
+    position: relative;
+    width: 48px;
+    height: 24px;
+    background: var(--toggle-gradient);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+}
+
+.theme-toggle__circle {
+    /* The white sliding circle */
+    position: absolute;
+    top: 50%;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    transform: translateY(-50%);
+    background-color: var(--color-bg-primary);
+    border-radius: 50%;
+    transition: left 0.3s ease;
+}
+
+/* When button is active/toggled, move the circle to the right */
+.theme-toggle__btn.active .theme-toggle__circle {
+    left: 27px;
+}
+
+/* Focus state for accessibility */
+.theme-toggle__btn:focus {
+    outline: 2px solid var(--color-facebook);
+    outline-offset: 2px;
+}
+
+/* ===================================
+   CARDS LAYOUT - CSS GRID
+   =================================== */
+
+/* Main Cards Section */
+.cards-section--main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+/* Overview Cards Section */
+.cards-section--overview {
+    display: grid;
+    grid-template-columns: 1fr;
+    margin-bottom: 3rem;
+    gap: 1rem;
+}
+
+.overview__title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    grid-column: 1 / -1;
+}
+
+/* ===================================
+   CARD STYLES - MAIN CARDS
+   =================================== */
+
+.card {
+    /* Base card styling */
+    background-color: var(--color-card-bg);
+    border-radius: 8px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    cursor: pointer;
+}
+
+/* Hover effect for cards */
+.card:hover:not(.card--stat) {
+    transform: translateY(-5px);
+    background-color: var(--color-card-bg);
+    filter: brightness(1.04);
+}
+
+/* Top colored border using ::before pseudo-element */
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background-color: var(--color-facebook);
+}
+
+/* Different platform colors for the top border */
+.card--facebook::before {
+    background-color: var(--color-facebook);
+}
+
+.card--twitter::before {
+    background-color: var(--color-twitter);
+}
+
+.card--instagram::before {
+    background: linear-gradient(90deg,
+            var(--color-instagram-start),
+            var(--color-instagram-end));
+}
+
+.card--youtube::before {
+    background-color: var(--color-youtube);
+}
+
+/* Hide top border for stat cards */
+.card--stat::before {
+    display: none;
+}
+
+/* Main card header (platform info) */
+.card__header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.card__header img {
+    width: 20px;
+    height: 20px;
+}
+
+.card__username {
+    color: var(--color-text-secondary);
+    font-weight: 700;
+}
+
+/* Main card body */
+.card__body {
+    margin-bottom: 1.5rem;
+}
+
+.card__count {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.card__label {
+    color: var(--color-text-secondary);
+    letter-spacing: 0.05em;
+    font-weight: 400;
+    text-transform: uppercase;
+}
+
+/* Stats section styling */
+.card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+}
+
+.card__change {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 700;
+    font-size: 0.875rem;
+}
+
+.card__change img {
+    width: 12px;
+    height: 12px;
+}
+
+.card__change--positive {
+    color: var(--color-up);
+}
+
+.card__change--negative {
+    color: var(--color-down);
+}
+
+/* ===================================
+   STAT CARDS (OVERVIEW)
+   =================================== */
+
+.card--stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+}
+
+.card--stat:hover {
+    filter: brightness(1.1);
+}
+
+.card__stat-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.card__stat-label {
+    color: var(--color-text-secondary);
+    font-weight: 700;
+}
+
+.card__stat-header img {
+    width: 20px;
+    height: 20px;
+    order: -1;
+}
+
+.card__stat-body {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.card__stat-count {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* ===================================
+   RESPONSIVE DESIGN - TABLETS
+   =================================== */
+
+@media (min-width: 768px) {
+
+    /* Overview cards: 2 columns on tablet */
+    .cards-section--overview {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+
+    /* Stat cards layout on tablet */
+    .card--stat {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2rem;
+    }
+
+    .card__stat-header {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .card__stat-body {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+/* ===================================
+   RESPONSIVE DESIGN - DESKTOP
+   =================================== */
+
+@media (min-width: 1200px) {
+
+    /* Overview cards: 4 columns on desktop */
+    .cards-section--overview {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+    }
+
+    .overview__title {
+        grid-column: 1 / -1;
+    }
+
+    /* Main cards desktop styling */
+    .card:not(.card--stat) {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 240px;
+    }
+
+    /* Stat cards desktop layout */
+    .card--stat {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        min-height: 160px;
+    }
+
+    .card__stat-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    .card__stat-body {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}
+
+/* ===================================
+   ACCESSIBILITY
+   =================================== */
+
+/* Focus states for keyboard navigation */
+.card:focus {
+    outline: 2px solid var(--color-facebook);
+    outline-offset: 2px;
+}
+
+button:focus {
+    outline: 2px solid var(--color-facebook);
+    outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: more) {
+    .card {
+        border: 1px solid var(--color-text-secondary);
+    }
+
+    .theme-toggle__btn {
+        border: 2px solid var(--color-text-secondary);
+    }
+}
+
+/* Respects user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
